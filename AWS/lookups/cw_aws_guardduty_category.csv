@@ -1,0 +1,13 @@
+type,object_category,severity
+Recon:EC2/PortProbeUnprotectedPort,network,medium
+Recon:EC2/Portscan,network,medium
+UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration,identity,high
+UnauthorizedAccess:IAMUser/MaliciousIPCaller,identity,high
+Trojan:EC2/BlackholeTraffic,malware,high
+Trojan:EC2/DropPoint,malware,high
+CryptoCurrency:EC2/BitcoinTool.B,malware,high
+Stealth:IAMUser/CloudTrailLoggingDisabled,audit,critical
+Policy:IAMUser/RootCredentialUsage,identity,high
+Discovery:S3/MaliciousIPCaller,storage,medium
+Exfiltration:S3/ObjectRead,exfiltration,high
+Unknown,alert,medium
