@@ -1,0 +1,8 @@
+alertType,object_category
+SuspiciousActivity,alert
+Malware,malware
+NetworkAnomaly,network
+Identity,identity
+DataExfiltration,exfiltration
+PrivilegeEscalation,privilege
+Unknown,alert

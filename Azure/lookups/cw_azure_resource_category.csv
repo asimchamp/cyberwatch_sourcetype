@@ -1,0 +1,11 @@
+category,object_category,severity
+Administrative,change,informational
+Security,alert,high
+ServiceHealth,availability,medium
+Alert,alert,high
+Autoscale,change,low
+Policy,change,medium
+Recommend,recommendation,medium
+AuditEvent,audit,informational
+SignInLogs,authentication,informational
+AuditLogs,audit,informational

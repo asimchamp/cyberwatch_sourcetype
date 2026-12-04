@@ -1,0 +1,8 @@
+.DS_Store
+*.pyc
+__pycache__/
+.idea/
+.vscode/
+# Never commit proprietary third-party add-on trees
+Splunk_TA_*/
+*.spl
