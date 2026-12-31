@@ -1,68 +1,64 @@
-# Azure sourcetype inventory
+# Sourcetype inventory
 
 | CyberWatch sourcetype | Typical payload | Notes |
 |----------------------|-----------------|-------|
-| `azure:monitor:aad` | Entra ID / AAD audit & sign-in JSON | Flatten nested JSON |
-| `azure:monitor:activity` | Azure Activity Log | `operationName`, `caller`, `status` |
-| `azure:monitor:resource` | Diagnostic / resource logs | category + operationName |
-| `cw:azure:eventhub` | Event Hub captured events | Often nested JSON body |
-| `cw:azure:audit` | Azure audit trail JSON | |
-| `cw:azure:security:alert` | Defender / Security Center alerts | |
-| `cw:azure:security:recommendation` | Security recommendations | |
-| `cw:azure:resource:vm` | ARM virtualMachine inventory | |
-| `cw:azure:resource:nic` | networkInterfaceCard | |
-| `cw:azure:resource:vnet` | virtualNetwork | |
-| `cw:azure:resource:pip` | publicIPAddress | |
-| `cw:azure:resource:nsg` | securityGroup / NSG | |
-| `cw:azure:resource:disk` | managed disk | |
-| `cw:azure:resource:image` | image | |
-| `cw:azure:resource:snapshot` | snapshot | |
-| `cw:azure:resource:rg` | resourceGroup | |
-| `cw:azure:resource:subscription` | subscriptions | |
-| `cw:azure:resource:topology` | topology graph JSON | |
-| `cw:azure:resource:graph` | Resource Graph rows | |
-| `cw:azure:storage:table` | Storage table entities | |
-| `cw:azure:storage:blob:json` | Blob / diagnostics JSON | |
-| `cw:azure:storage:blob:xml` | Blob XML logs | LINE_BREAKER for XML |
-| `cw:azure:vm:metrics` | VM metric samples | |
-| `cw:azure:metrics` | Azure Monitor metrics | |
-| `cw:azure:metrics:events` | Metric alert / event wrappers | |
-| `cw:azure:kql` | Log Analytics / KQL row JSON | |
-| `cw:azure:kql:stats` | Aggregated KQL stats | |
-| `cw:azure:consumption:billing` | Cost / billing rows | |
-| `cw:azure:consumption:reservation` | Reservation recommendations | |
-| `cw:azure:vnet:flow` | NSG / VNet flow logs | |
-| `ms:o365:management` | Microsoft 365 management API audit | Kept for O365 pipeline parity |
-| `cw:azure:collector:log` | Modular-input / collector stdout | Multiline timestamped logs |
-
-## Suggested ingest aliases (map at input)
-
-| Incoming / legacy name | Map to |
-|------------------------|--------|
-| `mscs:azure:eventhub` | `cw:azure:eventhub` |
-| `mscs:azure:audit` | `cw:azure:audit` |
-| `mscs:azure:security:alert` | `cw:azure:security:alert` |
-| `mscs:azure:security:recommendation` | `cw:azure:security:recommendation` |
-| `mscs:resource:virtualMachine` | `cw:azure:resource:vm` |
-| `mscs:resource:networkInterfaceCard` | `cw:azure:resource:nic` |
-| `mscs:resource:virtualNetwork` | `cw:azure:resource:vnet` |
-| `mscs:resource:publicIPAddress` | `cw:azure:resource:pip` |
-| `mscs:resource:securityGroup` | `cw:azure:resource:nsg` |
-| `mscs:resource:disk` | `cw:azure:resource:disk` |
-| `mscs:resource:image` | `cw:azure:resource:image` |
-| `mscs:resource:snapshot` | `cw:azure:resource:snapshot` |
-| `mscs:resource:resourceGroup` | `cw:azure:resource:rg` |
-| `mscs:resource:subscriptions` | `cw:azure:resource:subscription` |
-| `mscs:resource:topology` | `cw:azure:resource:topology` |
-| `mscs:resource:resourceGraph` | `cw:azure:resource:graph` |
-| `mscs:storage:table` | `cw:azure:storage:table` |
-| `mscs:storage:blob:json` | `cw:azure:storage:blob:json` |
-| `mscs:storage:blob:xml` | `cw:azure:storage:blob:xml` |
-| `mscs:vm:metrics` | `cw:azure:vm:metrics` |
-| `mscs:metrics` | `cw:azure:metrics` |
-| `mscs:metrics:events` | `cw:azure:metrics:events` |
-| `mscs:kql` | `cw:azure:kql` |
-| `mscs:kql:stats` | `cw:azure:kql:stats` |
-| `mscs:consumption:billing` | `cw:azure:consumption:billing` |
-| `mscs:consumption:reservation:recommendation` | `cw:azure:consumption:reservation` |
-| `mscs:vnet:flow` | `cw:azure:vnet:flow` |
+| `ms:o365:management` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:virtualMachine` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:networkInterfaceCard` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:publicIPAddress` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:virtualNetwork` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:azure:audit` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:storage:table` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:vm:metrics` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:kql` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:kql:stats` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `ms:0365:jobinsight:input` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:storage:blob:json` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:storage:blob:xml` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:azure:eventhub` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `azure:monitor:aad` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:azure:security:alert` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:azure:security:recommendation` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `azure:monitor:activity` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `azure:monitor:resource` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:consumption:reservation:recommendation` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:consumption:billing` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:metrics` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:metrics:events` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:securityGroup` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:disk` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:image` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:snapshot` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:resourceGroup` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:subscriptions` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:topology` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:resource:resourceGraph` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `mscs:vnet:flow` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:eventhub` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:audit` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:security:alert` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:security:recommendation` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:vm` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:nic` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:vnet` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:pip` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:nsg` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:disk` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:image` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:snapshot` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:rg` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:subscription` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:topology` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:resource:graph` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:storage:table` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:storage:blob:json` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:storage:blob:xml` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:vm:metrics` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:metrics` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:metrics:events` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:kql` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:kql:stats` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:consumption:billing` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:consumption:reservation` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:vnet:flow` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
+| `cw:azure:collector:log` | JSON / XML / flow / collector | Microsoft cloud parsing knowledge |
